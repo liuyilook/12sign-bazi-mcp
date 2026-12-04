@@ -1,0 +1,9 @@
+{
+  "servers": [
+    {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "12sign-bazi-mcp"]
+    }
+  ]
+}
