@@ -1,6 +1,6 @@
 {
   "name": "12sign-bazi-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Claude 八字排盘 MCP —— 让 Claude / DeepSeek / Cursor 等 AI 精准排八字:四柱干支、藏干十神、五行纳音、大运流年,节气定月柱、真太阳时校正、晚子时可切换。口径对齐占星网 12sign.top。",
   "type": "module",
   "bin": {
