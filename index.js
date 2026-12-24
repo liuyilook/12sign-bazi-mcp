@@ -12,7 +12,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { baziChart } from './lib/bazi.js';
 
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 const CITY_HINT = '常用城市经度:北京116.4 上海121.5 广州113.3 深圳114.1 成都104.1 重庆106.5 西安108.9 昆明102.7 乌鲁木齐87.6 拉萨91.1 哈尔滨126.6';
 
 const server = new McpServer({ name: '12sign-bazi-mcp', version: VERSION });
