@@ -27,11 +27,19 @@ AI 直接排八字经常**排错盘**:大语言模型没有星历与历法引擎
 - **真太阳时**:提供出生地经度即自动校正(经度差 + 均时差)
 - **农历输入**:只记得农历生日?`calendar: 'lunar'` 直接排
 - **晚子时规则**:23:00 后日柱「算当天 / 算次日」可切换
-- **隐私**:全部本地计算,出生数据不出机器
+- **隐私**:本地 npx 方式全部在本机计算,出生数据不出机器(魔搭托管模式由魔搭服务器计算,见下方「魔搭托管版」)
 
 ## 快速开始
 
-### Claude Desktop
+### 方式一:魔搭托管版(免安装,在线试用)
+
+已上架 [魔搭 MCP 广场](https://modelscope.cn/mcp/servers/Tequila111/12sign-bazi-mcp),并通过官方托管检测(Hosted)。打开页面 →「服务配置 → Remote」点「连接」,即可获得 Streamable HTTP 地址,填进任意支持远程 MCP 的客户端就能用,不需要安装 Node。
+
+> 托管模式下排盘请求在魔搭服务器上计算;希望出生数据完全不出本机,请用下面的本地 npx 方式(功能完全相同)。
+
+### 方式二:本地运行(stdio)
+
+#### Claude Desktop
 
 编辑配置文件(macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`,Windows: `%APPDATA%\Claude\claude_desktop_config.json`):
 
@@ -40,7 +48,7 @@ AI 直接排八字经常**排错盘**:大语言模型没有星历与历法引擎
   "mcpServers": {
     "12sign-bazi": {
       "command": "npx",
-      "args": ["-y", "12sign-bazi-mcp"]
+      "args": ["-y", "12sign-bazi-mcp@latest"]
     }
   }
 }
@@ -50,22 +58,22 @@ AI 直接排八字经常**排错盘**:大语言模型没有星历与历法引擎
 
 > 帮我排一下八字:1990年6月15日上午10点半出生,男,出生地北京,顺便看看2026流年。
 
-### Claude Code
+#### Claude Code
 
 ```bash
-claude mcp add 12sign-bazi -- npx -y 12sign-bazi-mcp
+claude mcp add 12sign-bazi -- npx -y 12sign-bazi-mcp@latest
 ```
 
-### Cursor / Cherry Studio / 其他 MCP 客户端
+#### Cursor / Cherry Studio / 其他 MCP 客户端
 
 任何支持 stdio MCP 的客户端,按下表填写即可:
 
 | 字段 | 值 |
 | --- | --- |
 | 命令 (command) | `npx` |
-| 参数 (args) | `-y` `12sign-bazi-mcp` |
+| 参数 (args) | `-y` `12sign-bazi-mcp@latest` |
 
-### 从源码运行
+#### 从源码运行
 
 ```bash
 git clone https://github.com/liuyilook/12sign-bazi-mcp.git
@@ -120,6 +128,7 @@ node test/smoke.mjs   # stdio 全链路冒烟测试:握手 → 工具列表 → 
 - [占星网 12sign.top](https://www.12sign.top) —— 在线八字/星盘/紫微/合盘/塔罗等 20+ 命理工具
 - [在线八字排盘(可视化)](https://www.12sign.top/pages/plante/bazi)
 - [Claude 八字 MCP 教程页](https://www.12sign.top/compare/claude-bazi/)
+- [魔搭 MCP 广场条目](https://modelscope.cn/mcp/servers/Tequila111/12sign-bazi-mcp) —— 托管版(Hosted),免安装在线试用
 
 ## License
 
