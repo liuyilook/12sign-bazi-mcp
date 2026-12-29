@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.liuyilook/12sign-bazi-mcp",
+  "title": "12sign Bazi MCP",
+  "description": "BaZi (Four Pillars) MCP server: solar-term month pillars, true solar time, Ten Gods, Da Yun.",
+  "websiteUrl": "https://www.12sign.top/compare/claude-bazi/",
+  "repository": {
+    "url": "https://github.com/liuyilook/12sign-bazi-mcp",
+    "source": "github"
+  },
+  "version": "1.0.3",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "12sign-bazi-mcp",
+      "version": "1.0.3",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

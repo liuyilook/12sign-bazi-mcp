@@ -3,6 +3,8 @@
 > 让 Claude / DeepSeek / Cursor / Cherry Studio 等 AI 客户端**精准排八字**:四柱干支、藏干、十神、五行、纳音、大运流年,本地计算,零网络请求。
 > 口径对齐 [占星网 12sign.top](https://www.12sign.top) —— 节气定月柱 · 真太阳时校正 · 晚子时可切换 · 阳男阴女顺排三天折一年。
 
+[![12sign-bazi-mcp on Glama](https://glama.ai/mcp/servers/liuyilook/12sign-bazi-mcp/badges/score.svg)](https://glama.ai/mcp/servers/liuyilook/12sign-bazi-mcp)
+
 ## 为什么需要它
 
 AI 直接排八字经常**排错盘**:大语言模型没有星历与历法引擎,靠记忆推干支,常见错误包括月柱不看节气交接、时柱不做真太阳时校正、大运起运岁数算错——**盘一错,解读全错**。
@@ -28,6 +30,13 @@ AI 直接排八字经常**排错盘**:大语言模型没有星历与历法引擎
 - **农历输入**:只记得农历生日?`calendar: 'lunar'` 直接排
 - **晚子时规则**:23:00 后日柱「算当天 / 算次日」可切换
 - **隐私**:本地 npx 方式全部在本机计算,出生数据不出机器(魔搭托管模式由魔搭服务器计算,见下方「魔搭托管版」)
+
+## 在 Glama 上先看一眼再装
+
+[Glama 收录页](https://glama.ai/mcp/servers/liuyilook/12sign-bazi-mcp) 上可以:
+
+- 浏览服务暴露的工具和参数,查看质量评分
+- 用 [MCP Inspector](https://glama.ai/mcp/inspector) 在线试用,不用本地安装
 
 ## 快速开始
 
