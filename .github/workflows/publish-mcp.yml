@@ -5,7 +5,9 @@ name: Publish to MCP Registry
 #
 # 触发:推送 v* 标签(如 v1.0.3),或在 Actions 页面手动运行。
 # 做两件事:① npm publish  ② 发布到官方 MCP Registry。
-# npm 令牌放在仓库 secret `NPM_TOKEN` 里;MCP Registry 用 OIDC,不需要额外 secret。
+# 两边都用 OIDC(trusted publishing),不需要任何长期令牌。
+#   - npm:在 npmjs.com 包设置页配置 Trusted Publisher(owner=liuyilook, repo=12sign-bazi-mcp, workflow=publish-mcp.yml)
+#   - MCP Registry:`login github-oidc`
 # 每次发版:package.json / package-lock.json / server.json 三处版本一起改,然后打同号 tag。
 
 on:
@@ -40,10 +42,14 @@ jobs:
       - name: Run smoke tests
         run: node test/smoke.mjs
 
-      - name: Publish package to npm
+      # npm trusted publishing 要求 npm CLI ≥ 11.5.1、Node ≥ 22.14
+      - name: Ensure npm CLI supports trusted publishing
+        run: |
+          npm install -g npm@11
+          echo "node $(node --version), npm $(npm --version)"
+
+      - name: Publish package to npm (trusted publishing / OIDC)
         run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 
       # ---------- ② 发布到官方 MCP Registry ----------
 
