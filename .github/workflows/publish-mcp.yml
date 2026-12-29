@@ -26,15 +26,20 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
 
-      # ---------- ① 发布 npm 包 ----------
+      # ---------- ① 发布 npm 包(trusted publishing / OIDC) ----------
+      # 按 actions/setup-node 官方文档 "Publishing to npm with Trusted Publisher":
+      # Node 24 自带兼容的 npm;package-manager-cache 关掉以防缓存投毒暴露 OIDC 令牌。
+      # 注意 setup-node 必须用 v7——v5 在设了 registry-url 却没给 NODE_AUTH_TOKEN 时会往
+      # .npmrc 塞一个假 token,npm 就不走 OIDC 了,表现为 E404(2026-12-29 实际踩到)。
 
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
-          node-version: "lts/*"
+          node-version: "24"
           registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
 
       - name: Install dependencies
         run: npm ci
@@ -42,7 +47,7 @@ jobs:
       - name: Run smoke tests
         run: node test/smoke.mjs
 
-      # npm trusted publishing 要求 npm CLI ≥ 11.5.1、Node ≥ 22.14
+      # trusted publishing 要求 npm CLI ≥ 11.5.1;Node 24 自带的一般够,这里兜底升到最新 11
       - name: Ensure npm CLI supports trusted publishing
         run: |
           npm install -g npm@11
